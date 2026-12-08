@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>DateKit — Days Between Dates Calculator, Countdown Maker &amp; Business Days Calculator</title>
+    <meta name="description" content="Free date calculators that run entirely in your browser: days between dates, business days calculator, countdown maker, how many days until a holiday, days from today, year progress, leap year checker and 10,000-days milestones." />
+<link rel="canonical" href="https://datekit.tapetoolhq.com/">
+<meta property="og:url" content="https://datekit.tapetoolhq.com/">
+    <meta name="keywords" content="days between dates, countdown maker, business days calculator, how many days until, days from today, date calculator, day of the week finder, leap year checker" />
+    <meta property="og:title" content="DateKit — Every Date, Calculated" />
+    <meta property="og:description" content="Days between dates, business-day counts, live countdowns, holiday countdowns and date explorers — free, instant, and 100% in your browser." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#fdf9f2;
+        --bg-grid:rgba(249,115,22,.055);
+        --paper:#ffffff;
+        --paper-2:#fff6ec;
+        --ink:#17233c;
+        --ink-soft:#4c5a72;
+        --ink-faint:#8492ab;
+        --line:#eee0cd;
+        --line-strong:#e3cdb0;
+        --coral:#f97316;
+        --coral-deep:#ea580c;
+        --coral-soft:#ffefe1;
+        --coral-text:#c2510a;
+        --gold:#eab308;
+        --good:#15803d;
+        --good-soft:#e7f6ec;
+        --bad:#dc2626;
+        --shadow:0 1px 2px rgba(23,35,60,.05),0 10px 30px -12px rgba(23,35,60,.18);
+        --shadow-lg:0 2px 4px rgba(23,35,60,.06),0 24px 48px -16px rgba(234,88,12,.25);
+        --radius:18px;
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root:not([data-theme="light"]){
+          --bg:#0c1322;
+          --bg-grid:rgba(249,115,22,.06);
+          --paper:#141f36;
+          --paper-2:#1a2542;
+          --ink:#eef2fb;
+          --ink-soft:#a9b6cd;
+          --ink-faint:#71809c;
+          --line:#263453;
+          --line-strong:#33477a;
+          --coral-soft:#2c1c10;
+          --coral-text:#ffb37e;
+          --good:#4ade80;
+          --good-soft:#12291b;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.5);
+          --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 24px 48px -16px rgba(0,0,0,.6);
+          color-scheme:dark;
+        }
+      }
+      :root[data-theme="dark"]{
+        --bg:#0c1322;
+        --bg-grid:rgba(249,115,22,.06);
+        --paper:#141f36;
+        --paper-2:#1a2542;
+        --ink:#eef2fb;
+        --ink-soft:#a9b6cd;
+        --ink-faint:#71809c;
+        --line:#263453;
+        --line-strong:#33477a;
+        --coral-soft:#2c1c10;
+        --coral-text:#ffb37e;
+        --good:#4ade80;
+        --good-soft:#12291b;
+        --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.5);
+        --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 24px 48px -16px rgba(0,0,0,.6);
+        color-scheme:dark;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:
+          linear-gradient(var(--bg-grid) 1px,transparent 1px),
+          linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px),
+          var(--bg);
+        background-size:34px 34px,34px 34px,auto;
+        color:var(--ink);
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+      a{color:var(--coral-deep)}
+      :root[data-theme="dark"] a{color:#ffab73}
+      @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) a{color:#ffab73} }
+      .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Header ---------- */
+      header{
+        position:sticky;top:0;z-index:60;
+        background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:2px solid var(--coral);
+      }
+      .header-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+      .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+      .logo-badge{
+        width:40px;height:40px;border-radius:10px;background:var(--coral);color:#fff;
+        display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(234,88,12,.7);
+      }
+      .logo-name{font-family:"DM Serif Display",serif;font-size:1.45rem;letter-spacing:.2px}
+      .logo-name em{font-style:normal;color:var(--coral-deep)}
+      @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo-name em{color:#ffab73} }
+      :root[data-theme="dark"] .logo-name em{color:#ffab73}
+      nav.main-nav{display:flex;gap:4px;margin-left:8px}
+      nav.main-nav a{
+        color:var(--ink-soft);text-decoration:none;font-weight:800;font-size:.92rem;
+        padding:8px 12px;border-radius:999px;
+      }
+      nav.main-nav a:hover{background:var(--coral-soft);color:var(--coral-text)}
+      .header-search{flex:1;min-width:180px;max-width:380px;margin-left:auto;position:relative}
+      .header-search input[type="text"]{
+        width:100%;padding:10px 14px 10px 40px;border:1.5px solid var(--line-strong);border-radius:999px;
+        background:var(--paper);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;
+      }
+      .header-search input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+      .header-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-faint)}
+      .theme-btn{
+        width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line-strong);
+        background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none;
+      }
+      .theme-btn:hover{border-color:var(--coral);color:var(--coral-deep)}
+      .theme-btn .icon-sun{display:none}
+      :root[data-theme="dark"] .theme-btn .icon-sun{display:block}
+      :root[data-theme="dark"] .theme-btn .icon-moon{display:none}
+      @media (prefers-color-scheme: dark){
+        :root:not([data-theme="light"]) .theme-btn .icon-sun{display:block}
+        :root:not([data-theme="light"]) .theme-btn .icon-moon{display:none}
+      }
+
+      /* ---------- Hero ---------- */
+      .hero{padding:52px 0 8px}
+      .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+      .hero h1{font-size:clamp(2.5rem,5.4vw,4rem)}
+      .hero h1 .mark{
+        background:linear-gradient(transparent 62%,rgba(249,115,22,.35) 62%,rgba(249,115,22,.35) 94%,transparent 94%);
+        padding:0 4px;
+      }
+      .hero p.lede{font-size:1.13rem;color:var(--ink-soft);max-width:34rem;margin:16px 0 22px;font-weight:600}
+      .hero-search{position:relative;max-width:520px}
+      .hero-search input[type="text"]{
+        width:100%;padding:15px 18px 15px 50px;font:inherit;font-size:1.02rem;font-weight:700;
+        border:2px solid var(--line-strong);border-radius:14px;background:var(--paper);color:var(--ink);
+        box-shadow:var(--shadow);
+      }
+      .hero-search input:focus{outline:none;border-color:var(--coral)}
+      .hero-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--coral-deep)}
+      .hero-note{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--coral-text);margin-top:12px;transform:rotate(-1.2deg);display:inline-block}
+
+      /* mini calendar */
+      .mini-cal{
+        background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow-lg);padding:0 18px 16px;max-width:340px;justify-self:end;width:100%;
+        position:relative;
+      }
+      .mini-cal::before{
+        content:"";position:absolute;top:-11px;left:34px;right:34px;height:22px;
+        background:
+          radial-gradient(circle 7px at 12px 11px,transparent 6px,var(--line-strong) 7px,transparent 8px),
+          radial-gradient(circle 7px at calc(100% - 12px) 11px,transparent 6px,var(--line-strong) 7px,transparent 8px);
+      }
+      .mini-cal-head{
+        background:var(--coral);color:#fff;margin:0 -18px 12px;padding:12px 18px 10px;
+        border-radius:var(--radius) var(--radius) 0 0;display:flex;justify-content:space-between;align-items:baseline;
+      }
+      .mini-cal-head .m{font-family:"DM Serif Display",serif;font-size:1.25rem}
+      .mini-cal-head .y{font-weight:900;opacity:.85}
+      .mini-cal table{width:100%;border-collapse:collapse;text-align:center;font-weight:700;font-size:.86rem}
+      .mini-cal th{color:var(--ink-faint);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 0}
+      .mini-cal td{padding:5px 0;color:var(--ink-soft);border-radius:50%}
+      .mini-cal td.dim{opacity:.32}
+      .mini-cal td.today{background:var(--coral);color:#fff;border-radius:50%;font-weight:900;box-shadow:0 4px 10px -3px rgba(234,88,12,.8)}
+      .mini-cal td.weekend{color:var(--coral-text)}
+
+      /* ---------- Chips ---------- */
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 6px;align-items:center}
+      .chips .lbl{font-weight:900;color:var(--ink-faint);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;margin-right:2px}
+      .chip{
+        border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);
+        font:inherit;font-weight:800;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer;
+      }
+      .chip:hover{border-color:var(--coral);color:var(--coral-text)}
+      .chip.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 14px -6px rgba(234,88,12,.7)}
+      .no-results{display:none;padding:26px;text-align:center;color:var(--ink-soft);font-weight:700}
+
+      /* ---------- Tool cards ---------- */
+      .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:18px 0 8px}
+      .tool{
+        background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:24px 24px 22px;position:relative;overflow:hidden;
+        scroll-margin-top:96px;
+      }
+      .tool::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--coral)}
+      .tool.wide{grid-column:1/-1}
+      .tool-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+      .tool-icon{
+        width:46px;height:46px;flex:none;border-radius:12px;background:var(--coral-soft);color:var(--coral-deep);
+        display:grid;place-items:center;
+      }
+      @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tool-icon{color:#ffab73} }
+      :root[data-theme="dark"] .tool-icon{color:#ffab73}
+      .tool h2{font-size:1.42rem}
+      .tool .cat{font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--coral-text)}
+      .tool .desc{color:var(--ink-soft);font-size:.97rem;font-weight:600;margin:2px 0 16px}
+      .field label{display:block;font-weight:800;font-size:.83rem;color:var(--ink-soft);margin-bottom:6px;letter-spacing:.02em}
+      input[type="date"],input[type="datetime-local"],input[type="number"],input[type="text"],select{
+        width:100%;padding:12px 13px;font:inherit;font-size:1.02rem;font-weight:700;color:var(--ink);
+        background:var(--paper-2);border:1.5px solid var(--line-strong);border-radius:12px;
+      }
+      input:focus,select:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+      .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .row-swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+      .btn{
+        font:inherit;font-weight:900;cursor:pointer;border:none;border-radius:12px;
+        padding:12px 20px;background:var(--coral);color:#fff;font-size:.98rem;
+        box-shadow:0 8px 16px -8px rgba(234,88,12,.8);transition:transform .08s ease,background .15s;
+      }
+      .btn:hover{background:var(--coral-deep)}
+      .btn:active{transform:scale(.97)}
+      .btn.ghost{background:var(--paper-2);color:var(--coral-text);border:1.5px solid var(--line-strong);box-shadow:none}
+      .btn.ghost:hover{border-color:var(--coral)}
+      .btn.icon-only{padding:12px 13px}
+      .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+      .toggle-row{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;color:var(--ink-soft);font-size:.93rem;cursor:pointer;user-select:none}
+      .toggle{position:relative;display:inline-flex;flex:none}
+      .toggle input{
+        appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:999px;border:none;
+        background:var(--line-strong);position:relative;cursor:pointer;margin:0;transition:background .2s;flex:none;
+      }
+      .toggle input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+      .toggle input:checked{background:var(--coral)}
+      .toggle input:checked::after{transform:translateX(20px)}
+      .toggle input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+      .result{margin-top:18px;border-top:2px dashed var(--line-strong);padding-top:16px}
+      .result .big{font-family:"DM Serif Display",serif;font-size:2rem;line-height:1.1;color:var(--ink)}
+      .result .big .unit{font-size:1.05rem;font-family:"Nunito Sans",sans-serif;font-weight:800;color:var(--coral-text)}
+      .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+      .stat{background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+      .stat .v{font-weight:900;font-size:1.16rem;font-variant-numeric:tabular-nums}
+      .stat .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+      .hint{color:var(--ink-faint);font-weight:700;font-size:.92rem}
+      .warn{color:var(--bad);font-weight:800}
+      .ok-note{color:var(--good);font-weight:800}
+      .quick-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+      .quick-chips button{
+        font:inherit;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px;cursor:pointer;
+        border:1.5px solid var(--line-strong);background:var(--paper);color:var(--coral-text);
+      }
+      .quick-chips button:hover{border-color:var(--coral);background:var(--coral-soft)}
+      .mode-tabs{display:flex;gap:6px;background:var(--paper-2);border:1.5px solid var(--line);padding:5px;border-radius:12px;margin-bottom:14px}
+      .mode-tabs button{
+        flex:1;font:inherit;font-weight:800;padding:9px 10px;border:none;border-radius:8px;cursor:pointer;
+        background:transparent;color:var(--ink-soft);font-size:.92rem;
+      }
+      .mode-tabs button.active{background:var(--paper);color:var(--coral-text);box-shadow:var(--shadow)}
+
+      /* countdown card */
+      .celebrate{
+        margin-top:18px;border-radius:14px;padding:22px 18px;text-align:center;color:#fff;
+        background:linear-gradient(135deg,#f97316,#ea580c 55%,#c2410c);
+        box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+      }
+      .celebrate::after{
+        content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+        background:
+          radial-gradient(circle 3px at 12% 30%,#fff 98%,transparent),
+          radial-gradient(circle 2px at 84% 22%,#fff 98%,transparent),
+          radial-gradient(circle 2.5px at 68% 78%,#fff 98%,transparent),
+          radial-gradient(circle 2px at 28% 82%,#fff 98%,transparent),
+          radial-gradient(circle 3px at 46% 14%,#fff 98%,transparent);
+      }
+      .celebrate .ev{font-family:"DM Serif Display",serif;font-size:1.6rem;margin-bottom:4px;position:relative;z-index:1}
+      .celebrate .when{font-weight:700;opacity:.9;font-size:.92rem;position:relative;z-index:1}
+      .cd-nums{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
+      .cd-cell{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 6px;min-width:78px}
+      .cd-cell .n{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+      .cd-cell .u{font-size:.66rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+
+      /* holiday board */
+      .hol-list{display:grid;gap:10px;margin-top:4px}
+      .hol{
+        display:flex;align-items:center;gap:14px;background:var(--paper-2);border:1.5px solid var(--line);
+        border-radius:12px;padding:12px 14px;
+      }
+      .hol .datebox{
+        flex:none;width:56px;text-align:center;background:var(--paper);border:1.5px solid var(--line-strong);
+        border-radius:10px;padding:6px 0 4px;
+      }
+      .hol .datebox .d{font-family:"DM Serif Display",serif;font-size:1.3rem;line-height:1}
+      .hol .datebox .mo{font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-text)}
+      .hol .info{flex:1;min-width:0}
+      .hol .name{font-weight:900}
+      .hol .sub{color:var(--ink-faint);font-weight:700;font-size:.86rem}
+      .hol .days{text-align:right;flex:none}
+      .hol .days .n{font-family:"DM Serif Display",serif;font-size:1.5rem;line-height:1;color:var(--coral-text)}
+      .hol .days .u{font-size:.66rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+      .hol.soon{border-color:var(--coral);background:var(--coral-soft)}
+
+      /* progress */
+      .bar{height:16px;border-radius:999px;background:var(--paper-2);border:1.5px solid var(--line-strong);overflow:hidden}
+      .bar > div{height:100%;background:linear-gradient(90deg,var(--coral),var(--coral-deep));border-radius:999px;transition:width 1s ease}
+      .bar-lbl{display:flex;justify-content:space-between;font-weight:800;font-size:.86rem;color:var(--ink-soft);margin:12px 0 6px}
+      .bar-lbl b{color:var(--coral-text);font-variant-numeric:tabular-nums}
+
+      /* milestone table */
+      table.miles{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+      table.miles th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);padding:8px 10px;border-bottom:2px solid var(--line-strong)}
+      table.miles td{padding:9px 10px;border-bottom:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+      table.miles tr.done td{color:var(--ink-faint)}
+      table.miles tr.next td{background:var(--coral-soft);color:var(--ink);font-weight:900}
+      .pill{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle}
+      .pill.done{background:var(--good-soft);color:var(--good)}
+      .pill.next{background:var(--coral);color:#fff}
+      .pill.later{background:var(--paper-2);color:var(--ink-faint);border:1px solid var(--line-strong)}
+      .rule-check{display:grid;gap:6px;margin-top:12px;font-weight:700;color:var(--ink-soft);font-size:.94rem}
+      .rule-check .yes{color:var(--good)}
+      .rule-check .no{color:var(--ink-faint)}
+
+      /* sections */
+      section.plain{padding:44px 0 6px}
+      section.plain h2{font-size:1.9rem;margin-bottom:10px}
+      section.plain p{color:var(--ink-soft);font-weight:600;max-width:46rem}
+      .contact-card{
+        background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+        padding:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;max-width:46rem;
+      }
+      .contact-card .mail{font-weight:900;font-size:1.1rem}
+
+      footer{margin-top:56px;border-top:2px solid var(--coral);background:var(--paper)}
+      .foot-in{padding:34px 0 30px}
+      footer h3{font-size:1.25rem;margin-bottom:6px}
+      footer .foot-sub{color:var(--ink-soft);font-weight:600;margin:0 0 18px}
+      .net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+      .net-grid a{
+        text-decoration:none;color:var(--ink);font-weight:800;font-size:.92rem;background:var(--paper-2);
+        border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:block;
+      }
+      .net-grid a:hover{border-color:var(--coral);color:var(--coral-text)}
+      .net-grid a span{display:block;font-size:.74rem;color:var(--ink-faint);font-weight:700}
+      .foot-base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-faint);font-weight:700;font-size:.88rem}
+
+      @media (max-width:900px){
+        .hero-grid{grid-template-columns:1fr}
+        .mini-cal{justify-self:start}
+        .grid{grid-template-columns:1fr}
+        nav.main-nav{display:none}
+        .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      }
+      @media (max-width:560px){
+        table.miles thead{display:none}
+        table.miles tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+        table.miles td{display:block;padding:2px 10px;border-bottom:none}
+        table.miles td:first-child{font-family:"DM Serif Display",serif;font-size:1.1rem}
+      }
+      @media (max-width:520px){
+        .row2,.row-swap{grid-template-columns:1fr}
+        .row-swap .btn.icon-only{width:100%}
+        .cd-cell{min-width:64px}
+        .tool{padding:20px 16px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .bar > div{transition:none}
+        .btn{transition:none}
+      }
+    </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W6F0THRQEP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W6F0THRQEP');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DateKit",
+  "url": "https://datekit.tapetoolhq.com/"
+}
+</script>
+</head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="logo" href="#top" aria-label="DateKit home">
+          <span class="logo-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15.5l2.4 2.4 4.4-4.6"/></svg>
+          </span>
+          <span class="logo-name">Date<em>Kit</em></span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#tools">Tools</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="siteSearch" type="text" placeholder="Search tools — try “countdown” or “business”" aria-label="Search tools" />
+        </div>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark mode">
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="wrap hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Every Date, <span class="mark">Calculated</span></h1>
+            <p class="lede">Count the days between two dates, plan around business days and holidays, or build a live countdown to the day you are waiting for — ten careful date tools, all free and all running right here in your browser.</p>
+            <div class="hero-search">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input id="heroSearch" type="text" placeholder="What do you want to calculate?" aria-label="Search tools" />
+            </div>
+            <span class="hero-note">no sign-up, no uploads — just pick a date ↓</span>
+          </div>
+          <div class="mini-cal" aria-hidden="true">
+            <div class="mini-cal-head"><span class="m" id="calMonth">Month</span><span class="y" id="calYear">Year</span></div>
+            <table>
+              <thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead>
+              <tbody id="calBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap" id="tools">
+        <div class="chips" role="group" aria-label="Filter tools by category">
+          <span class="lbl">Browse</span>
+          <button class="chip active" data-cat="all">All tools</button>
+          <button class="chip" data-cat="differences">Differences</button>
+          <button class="chip" data-cat="countdowns">Countdowns</button>
+          <button class="chip" data-cat="explorers">Explorers</button>
+        </div>
+        <p class="no-results" id="noResults">No tool matches that search. Try “days”, “countdown”, “leap” or “holiday”.</p>
+
+        <div class="grid" id="toolGrid">
+
+          <!-- 1. DAYS BETWEEN (HERO TOOL) -->
+          <article class="tool wide" data-cat="differences" data-name="days between dates difference calculator how many days between" id="tool-days-between">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7 15h4M13 18h4"/></svg></span>
+              <div>
+                <span class="cat">Differences</span>
+                <h2>Days Between Dates</h2>
+              </div>
+            </div>
+            <p class="desc">Pick any two dates and instantly see exactly how many days sit between them, with a weeks, months and years breakdown. Perfect for deadlines, anniversaries, project timelines and “how long until…” questions.</p>
+            <div class="row-swap">
+              <div class="field">
+                <label for="dbStart">Start date</label>
+                <input type="date" id="dbStart" />
+              </div>
+              <button class="btn ghost icon-only" id="dbSwap" aria-label="Swap the two dates" title="Swap dates">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3.5L16.5 7 13 10.5M20 17H7M11 13.5L7.5 17l3.5 3.5"/></svg>
+              </button>
+              <div class="field">
+                <label for="dbEnd">End date</label>
+                <input type="date" id="dbEnd" />
+              </div>
+            </div>
+            <label class="toggle-row">
+              <span class="toggle"><input type="checkbox" id="dbInclude" /></span>
+              Include the end date in the count (counts both the first and last day)
+            </label>
+            <div class="result" id="dbResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 2. BUSINESS DAYS -->
+          <article class="tool" data-cat="differences" data-name="business days calculator working days weekends holidays workdays" id="tool-business-days">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13.5" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M2.5 13h19"/></svg></span>
+              <div>
+                <span class="cat">Differences</span>
+                <h2>Business Days Calculator</h2>
+              </div>
+            </div>
+            <p class="desc">Count the real working days between two dates — weekends stripped out, and US federal holidays too if you want. Built for payroll windows, delivery promises, contracts and leave planning.</p>
+            <div class="row2">
+              <div class="field"><label for="bdStart">Start date</label><input type="date" id="bdStart" /></div>
+              <div class="field"><label for="bdEnd">End date</label><input type="date" id="bdEnd" /></div>
+            </div>
+            <label class="toggle-row">
+              <span class="toggle"><input type="checkbox" id="bdHolidays" /></span>
+              Also exclude US federal holidays (2025–2027 list built in)
+            </label>
+            <div class="result" id="bdResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 3. TIME DURATION -->
+          <article class="tool" data-cat="differences" data-name="time duration calculator hours minutes between times elapsed" id="tool-duration">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.6 1.8M9.5 2.5h5"/></svg></span>
+              <div>
+                <span class="cat">Differences</span>
+                <h2>Time Duration Calculator</h2>
+              </div>
+            </div>
+            <p class="desc">Measure the exact gap between two moments — down to the minute. Handy for shift lengths, travel time, event durations and billing hours.</p>
+            <div class="row2">
+              <div class="field"><label for="tdStart">Start date &amp; time</label><input type="datetime-local" id="tdStart" /></div>
+              <div class="field"><label for="tdEnd">End date &amp; time</label><input type="datetime-local" id="tdEnd" /></div>
+            </div>
+            <div class="result" id="tdResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 4. DAYS FROM TODAY -->
+          <article class="tool" data-cat="differences" data-name="days from today days ago future date add days subtract" id="tool-days-from">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+              <div>
+                <span class="cat">Differences</span>
+                <h2>Days From Today</h2>
+              </div>
+            </div>
+            <p class="desc">Answer “what date is 90 days from now?” — or work backwards from any date to today. Great for follow-ups, warranty ends, trial expiries and 30/60/90-day plans.</p>
+            <div class="mode-tabs" role="group" aria-label="Days from today mode">
+              <button id="dfModeAdd" class="active">Add days to today</button>
+              <button id="dfModePick">Days until a date</button>
+            </div>
+            <div id="dfAddPane">
+              <div class="field">
+                <label for="dfNum">Days from today (use a minus number for the past)</label>
+                <input type="number" id="dfNum" value="90" step="1" />
+              </div>
+              <div class="quick-chips" aria-label="Quick day counts">
+                <button data-days="30">+30 days</button>
+                <button data-days="60">+60 days</button>
+                <button data-days="90">+90 days</button>
+                <button data-days="180">+180 days</button>
+                <button data-days="365">+1 year</button>
+                <button data-days="-30">−30 days</button>
+              </div>
+            </div>
+            <div id="dfPickPane" style="display:none">
+              <div class="field">
+                <label for="dfDate">Pick a date</label>
+                <input type="date" id="dfDate" />
+              </div>
+            </div>
+            <div class="result" id="dfResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 5. COUNTDOWN MAKER -->
+          <article class="tool" data-cat="countdowns" data-name="countdown maker timer event countdown how many days until live ticking" id="tool-countdown">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.8C7.5 3 10 4.6 13 4.6c2.2 0 3.6-1 6-1v8c-2.4 0-3.8 1-6 1-3 0-5.5-1.6-8-.8"/></svg></span>
+              <div>
+                <span class="cat">Countdowns</span>
+                <h2>Countdown Maker</h2>
+              </div>
+            </div>
+            <p class="desc">Name your big moment — a wedding, launch day, vacation or birthday — and get a live ticking countdown card that updates every second. Made for anyone counting down to something good.</p>
+            <div class="row2">
+              <div class="field"><label for="cdName">Event name</label><input type="text" id="cdName" value="Our Wedding Day" maxlength="60" /></div>
+              <div class="field"><label for="cdWhen">Event date &amp; time</label><input type="datetime-local" id="cdWhen" /></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn" id="cdStart">Start countdown</button>
+              <span class="hint" id="cdHint"></span>
+            </div>
+            <div id="cdCard"></div>
+          </article>
+
+          <!-- 6. HOLIDAY COUNTDOWN BOARD -->
+          <article class="tool wide" data-cat="countdowns" data-name="holiday countdown board us federal holidays how many days until christmas thanksgiving" id="tool-holidays">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 8.2l-3.6 3.4 1 4.9L12 14l-4.4 2.5 1-4.9L5 8.2l5.1-.6z"/></svg></span>
+              <div>
+                <span class="cat">Countdowns</span>
+                <h2>Holiday Countdown Board</h2>
+              </div>
+            </div>
+            <p class="desc">Every US federal holiday, counted down live and sorted with the nearest one first. For planning time off, travel and long weekends — no calendar flipping required.</p>
+            <div class="hol-list" id="holList"></div>
+          </article>
+
+          <!-- 7. YEAR PROGRESS -->
+          <article class="tool" data-cat="countdowns" data-name="year progress percent of year passed days left week number day of year" id="tool-year-progress">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V10M9.5 19.5V5M15 19.5v-8M20.5 19.5V8"/><path d="M2.5 19.5h19"/></svg></span>
+              <div>
+                <span class="cat">Countdowns</span>
+                <h2>Year Progress</h2>
+              </div>
+            </div>
+            <p class="desc">See exactly where you stand in the year right now — how much has passed, how much is left, and which week you are in. A favorite for goal-setters, planners and New Year resolution keepers.</p>
+            <div id="ypBody"></div>
+          </article>
+
+          <!-- 8. DAY OF WEEK FINDER -->
+          <article class="tool" data-cat="explorers" data-name="day of the week finder what day was weekday born iso week quarter" id="tool-weekday">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="2.2"/></svg></span>
+              <div>
+                <span class="cat">Explorers</span>
+                <h2>Day of the Week Finder</h2>
+              </div>
+            </div>
+            <p class="desc">Drop in any date — a birthday, a historical moment, a future plan — and learn its weekday, its day-of-year, ISO week number and quarter. Curiosity welcome; historians and trivia fans love this one.</p>
+            <div class="field">
+              <label for="dwDate">Choose a date</label>
+              <input type="date" id="dwDate" />
+            </div>
+            <div class="result" id="dwResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 9. LEAP YEAR & MONTH EXPLORER -->
+          <article class="tool" data-cat="explorers" data-name="leap year checker month days explorer february 29 days in month" id="tool-leap">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.6-7-6-7-10a7 6.4 0 0 1 14 0c0 4-2.5 7.4-7 10z"/><path d="M12 21c0-5 0-9 3-13"/></svg></span>
+              <div>
+                <span class="cat">Explorers</span>
+                <h2>Leap Year &amp; Month Explorer</h2>
+              </div>
+            </div>
+            <p class="desc">Check whether any year is a leap year, see the simple rule behind it, and find out how many days any month has in that year. Students, teachers and February-29 babies start here.</p>
+            <div class="row2">
+              <div class="field"><label for="lpYear">Year</label><input type="number" id="lpYear" value="2028" min="1" max="9999" step="1" /></div>
+              <div class="field"><label for="lpMonth">Month</label>
+                <select id="lpMonth">
+                  <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+                  <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+                  <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+                  <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+                </select>
+              </div>
+            </div>
+            <div class="result" id="lpResult" aria-live="polite"></div>
+          </article>
+
+          <!-- 10. 10,000 DAYS MILESTONES -->
+          <article class="tool wide" data-cat="explorers" data-name="10000 days milestones age in days birthday days old" id="tool-milestones">
+            <div class="tool-head">
+              <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.5 12c-2 4.4-9.5 9-9.5 9z"/></svg></span>
+              <div>
+                <span class="cat">Explorers</span>
+                <h2>10,000 Days Milestones</h2>
+              </div>
+            </div>
+            <p class="desc">Enter a birth date to find out exactly how many days old you are today — and the calendar dates of your 1,000 to 25,000-day milestones. A fun excuse to celebrate a birthday that is not on your birthday.</p>
+            <div class="field" style="max-width:320px">
+              <label for="msBirth">Date of birth</label>
+              <input type="date" id="msBirth" />
+            </div>
+            <div class="result" id="msResult" aria-live="polite"></div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="plain wrap" id="about">
+        <h2>About DateKit</h2>
+        <p>DateKit is a small, careful set of date and time calculators for everyday planning: deadlines at work, countdowns at home, and the odd “what day of the week was I born?” at the dinner table. Every calculation runs entirely in your browser using timezone-safe date math, so the day you pick is the day that gets counted — no off-by-one surprises, no uploads, and nothing to install.</p>
+        <p>DateKit is part of the TapeToolHQ network of free single-purpose tool sites, built for readers in the USA, UK, Canada and Australia.</p>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="plain wrap" id="contact">
+        <h2>Contact</h2>
+        <p>Found a date that does not add up, or have an idea for the next calculator? We read everything.</p>
+        <div class="contact-card">
+          <span class="tool-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+          <div>
+            <div class="mail"><span >hello [at] tapetoolhq.com</span></div>
+            <div class="hint">Questions, corrections and tool requests — one email covers the whole network.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <h3>More Tools — Our Network</h3>
+        <p class="foot-sub">DateKit is part of the free TapeToolHQ network. Each site does a single job well — hop across and try them.</p>
+        <div class="net-grid">
+          <a href="https://tools.tapetoolhq.com">ToolBench<span>Everyday tools &amp; converters</span></a>
+          <a href="https://creatorkit.tapetoolhq.com">CreatorKit<span>Tools for video creators</span></a>
+          <a href="https://prokit.tapetoolhq.com">ProKit<span>Business &amp; finance tools</span></a>
+          <a href="https://devkit.tapetoolhq.com">DevKit<span>Developer utilities</span></a>
+          <a href="https://codeora.tapetoolhq.com">Codeora<span>Code &amp; text tools</span></a>
+          <a href="https://pdfkit.tapetoolhq.com">PDFKit<span>PDF tools in your browser</span></a>
+          <a href="https://netkit.tapetoolhq.com">NetKit<span>Network &amp; IP tools</span></a>
+          <a href="https://resumekit.tapetoolhq.com">ResumeKit<span>Resume &amp; career tools</span></a>
+          <a href="https://imagekit.tapetoolhq.com">ImageKit<span>Image tools &amp; editors</span></a>
+          <a href="https://healthkit.tapetoolhq.com">HealthKit<span>Health calculators</span></a>
+          <a href="https://sellerkit.tapetoolhq.com">SellerKit<span>Marketplace seller calculators</span></a>
+          <a href="https://studykit.tapetoolhq.com">StudyKit<span>Student study tools</span></a>
+          <a href="https://typingkit.tapetoolhq.com">TypingKit<span>Typing tests &amp; practice</span></a>
+          <a href="https://currencykit.tapetoolhq.com">CurrencyKit<span>Live currency converter</span></a>
+          <a href="https://wheelkit.tapetoolhq.com">WheelKit<span>Spin wheels &amp; random pickers</span></a>
+          <a href="https://mortgagekit.tapetoolhq.com">MortgageKit<span>Mortgage &amp; home loan calculators</span></a>
+          <a href="https://paycheckkit.tapetoolhq.com">PaycheckKit<span>Paycheck &amp; salary calculators</span></a>
+          <a href="https://investkit.tapetoolhq.com">InvestKit<span>Investing &amp; growth calculators</span></a>
+          <a href="https://mathkit.tapetoolhq.com">MathKit<span>Math calculators &amp; solvers</span></a>
+          <a href="https://tempokit.tapetoolhq.com">TempoKit<span>Music practice &amp; tempo tools</span></a>
+          <a href="https://buildkit.tapetoolhq.com">BuildKit<span>DIY &amp; home project calculators</span></a>
+          <a href="https://convertkit.tapetoolhq.com">ConvertKit<span>Speed, volume, cooking &amp; fuel converters</span></a>
+          <a href="https://energykit.tapetoolhq.com">EnergyKit<span>Home energy calculators</span></a>
+          <a href="https://seokit.tapetoolhq.com">SEOKit<span>Free SEO tools: OG tags, sitemap validator, schema generator</span></a>
+          <a href="https://pensionkit.tapetoolhq.com">PensionKit<span>Pension & retirement calculators: Social Security, RMD, drawdown</span></a>
+          <a href="https://tokenkit.tapetoolhq.com">TokenKit<span>Token counter & AI API cost tools</span></a>
+          <a href="https://visakit.tapetoolhq.com">VisaKit<span>Skilled migration points calculator</span></a>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 DateKit · TapeToolHQ</span>
+          <span>Every calculation happens on your device — dates you enter never leave your browser.</span>
+        </div>
+      </div>
+    <p>© 2026 TapeToolHQ. All rights reserved. Content on this site may not be copied, reproduced, or republished without written permission.</p></footer>
+
+    <script>
+    (function(){
+      "use strict";
+      var DAY = 86400000;
+      var WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      var WD3 = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      var MO = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var MO3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+      function $(id){ return document.getElementById(id); }
+      function pad(n){ return (n<10?"0":"")+n; }
+      function num(n){ return n.toLocaleString("en-US"); }
+
+      /* Parse a date input value ("YYYY-MM-DD") to UTC-midnight ms. Timezone-safe. */
+      function parseDate(v){
+        if(!v) return null;
+        var p = v.split("-");
+        if(p.length !== 3) return null;
+        var y = +p[0], m = +p[1], d = +p[2];
+        if(!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+        var ms = Date.UTC(y, m-1, d);
+        var chk = new Date(ms);
+        if(chk.getUTCDate() !== d || chk.getUTCMonth() !== m-1) return null;
+        return ms;
+      }
+      function toInputValue(ms){
+        var d = new Date(ms);
+        return d.getUTCFullYear() + "-" + pad(d.getUTCMonth()+1) + "-" + pad(d.getUTCDate());
+      }
+      function todayUTC(){
+        var n = new Date();
+        return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+      function fmtLong(ms){
+        var d = new Date(ms);
+        return WD[d.getUTCDay()] + ", " + MO[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+      }
+      function fmtShort(ms){
+        var d = new Date(ms);
+        return MO3[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+      }
+      function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+      function daysInYear(y){ return isLeap(y) ? 366 : 365; }
+      function daysInMonth(y, mIdx){ return new Date(Date.UTC(y, mIdx+1, 0)).getUTCDate(); }
+      function dayOfYear(ms){
+        var y = new Date(ms).getUTCFullYear();
+        return Math.round((ms - Date.UTC(y, 0, 1)) / DAY) + 1;
+      }
+      function isoWeek(ms){
+        var d = new Date(Date.UTC(new Date(ms).getUTCFullYear(), new Date(ms).getUTCMonth(), new Date(ms).getUTCDate()));
+        var dayNum = (d.getUTCDay() + 6) % 7;
+        d.setUTCDate(d.getUTCDate() - dayNum + 3);
+        var firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+        var fDay = (firstThu.getUTCDay() + 6) % 7;
+        firstThu.setUTCDate(firstThu.getUTCDate() - fDay + 3);
+        return 1 + Math.round((d - firstThu) / (7 * DAY));
+      }
+      function nthWeekday(y, mIdx, weekday, n){
+        var first = Date.UTC(y, mIdx, 1);
+        var fd = new Date(first).getUTCDay();
+        return first + (((weekday - fd + 7) % 7) + (n - 1) * 7) * DAY;
+      }
+      function lastWeekday(y, mIdx, weekday){
+        var last = Date.UTC(y, mIdx + 1, 0);
+        var ld = new Date(last).getUTCDay();
+        return last - ((ld - weekday + 7) % 7) * DAY;
+      }
+      function relDays(diff){
+        if(diff === 0) return "That is today.";
+        if(diff === 1) return "That is tomorrow — 1 day from today.";
+        if(diff === -1) return "That was yesterday — 1 day ago.";
+        if(diff > 0) return "That is " + num(diff) + " days from today.";
+        return "That was " + num(-diff) + " days ago.";
+      }
+
+      /* ---------- US federal holidays (computed, nth-weekday rules) ---------- */
+      function holidaysForYear(y){
+        return [
+          { name: "New Year's Day",            ms: Date.UTC(y, 0, 1) },
+          { name: "Martin Luther King Jr. Day", ms: nthWeekday(y, 0, 1, 3) },
+          { name: "Presidents Day",             ms: nthWeekday(y, 1, 1, 3) },
+          { name: "Memorial Day",               ms: lastWeekday(y, 4, 1) },
+          { name: "Juneteenth",                 ms: Date.UTC(y, 5, 19) },
+          { name: "Independence Day",           ms: Date.UTC(y, 6, 4) },
+          { name: "Labor Day",                  ms: nthWeekday(y, 8, 1, 1) },
+          { name: "Columbus Day",               ms: nthWeekday(y, 9, 1, 2) },
+          { name: "Veterans Day",               ms: Date.UTC(y, 10, 11) },
+          { name: "Thanksgiving Day",           ms: nthWeekday(y, 10, 4, 4) },
+          { name: "Christmas Day",              ms: Date.UTC(y, 11, 25) }
+        ];
+      }
+      /* Fixed observed-holiday list for the Business Days tool, 2025–2027.
+         [year, month, day, name] — weekend holidays use their observed weekday. */
+      var HOLIDAY_SET = {}, HOLIDAY_NAMES = {};
+      [[2025,1,1,"New Year's Day"],[2025,1,20,"Martin Luther King Jr. Day"],[2025,2,17,"Presidents Day"],
+       [2025,5,26,"Memorial Day"],[2025,6,19,"Juneteenth"],[2025,7,4,"Independence Day"],
+       [2025,9,1,"Labor Day"],[2025,10,13,"Columbus Day"],[2025,11,11,"Veterans Day"],
+       [2025,11,27,"Thanksgiving Day"],[2025,12,25,"Christmas Day"],
+       [2026,1,1,"New Year's Day"],[2026,1,19,"Martin Luther King Jr. Day"],[2026,2,16,"Presidents Day"],
+       [2026,5,25,"Memorial Day"],[2026,6,19,"Juneteenth"],[2026,7,3,"Independence Day (observed)"],
+       [2026,9,7,"Labor Day"],[2026,10,12,"Columbus Day"],[2026,11,11,"Veterans Day"],
+       [2026,11,26,"Thanksgiving Day"],[2026,12,25,"Christmas Day"],
+       [2027,1,1,"New Year's Day"],[2027,1,18,"Martin Luther King Jr. Day"],[2027,2,15,"Presidents Day"],
+       [2027,5,31,"Memorial Day"],[2027,6,18,"Juneteenth (observed)"],[2027,7,5,"Independence Day (observed)"],
+       [2027,9,6,"Labor Day"],[2027,10,11,"Columbus Day"],[2027,11,11,"Veterans Day"],
+       [2027,11,25,"Thanksgiving Day"],[2027,12,24,"Christmas Day (observed)"]]
+      .forEach(function(h){
+        var ms = Date.UTC(h[0], h[1]-1, h[2]);
+        HOLIDAY_SET[ms] = true;
+        HOLIDAY_NAMES[ms] = h[3];
+      });
+
+      /* ---------- Theme toggle (in-memory only) ---------- */
+      $("themeToggle").addEventListener("click", function(){
+        var root = document.documentElement;
+        var isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", isDark ? "light" : "dark");
+      });
+
+      /* ---------- Mini calendar (hero) ---------- */
+      (function buildCal(){
+        var now = new Date();
+        var y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+        $("calMonth").textContent = MO[m];
+        $("calYear").textContent = y;
+        var firstDow = new Date(y, m, 1).getDay();
+        var dim = daysInMonth(y, m);
+        var prevDim = daysInMonth(y, m - 1);
+        var html = "", day = 1, prevStart = prevDim - firstDow + 1, next = 1;
+        for(var r = 0; r < 6; r++){
+          html += "<tr>";
+          for(var c = 0; c < 7; c++){
+            var cell = r * 7 + c;
+            if(cell < firstDow){
+              html += '<td class="dim">' + (prevStart++) + "</td>";
+            } else if(day <= dim){
+              var cls = [];
+              if(day === today) cls.push("today");
+              else if(c === 0 || c === 6) cls.push("weekend");
+              html += '<td class="' + cls.join(" ") + '">' + day + "</td>";
+              day++;
+            } else {
+              html += '<td class="dim">' + (next++) + "</td>";
+            }
+          }
+          html += "</tr>";
+          if(day > dim && r >= 4) break;
+        }
+        $("calBody").innerHTML = html;
+      })();
+
+      /* ---------- Search + category filter ---------- */
+      var currentCat = "all", currentQuery = "";
+      function applyFilter(){
+        var visible = 0;
+        document.querySelectorAll(".tool").forEach(function(card){
+          var catOk = currentCat === "all" || card.getAttribute("data-cat") === currentCat;
+          var text = (card.querySelector("h2").textContent + " " + card.querySelector(".desc").textContent + " " + (card.getAttribute("data-name") || "")).toLowerCase();
+          var qOk = !currentQuery || text.indexOf(currentQuery) !== -1;
+          var show = catOk && qOk;
+          card.style.display = show ? "" : "none";
+          if(show) visible++;
+        });
+        $("noResults").style.display = visible === 0 ? "block" : "none";
+      }
+      function onSearch(v){
+        currentQuery = v.trim().toLowerCase();
+        applyFilter();
+      }
+      $("siteSearch").addEventListener("input", function(){ onSearch(this.value); $("heroSearch").value = this.value; });
+      $("heroSearch").addEventListener("input", function(){
+        onSearch(this.value); $("siteSearch").value = this.value;
+        if(this.value.trim()){ document.getElementById("tools").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+      document.querySelectorAll(".chip").forEach(function(chip){
+        chip.addEventListener("click", function(){
+          document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+          chip.classList.add("active");
+          currentCat = chip.getAttribute("data-cat");
+          applyFilter();
+        });
+      });
+
+      /* ---------- 1. Days Between Dates ---------- */
+      var dbStart = $("dbStart"), dbEnd = $("dbEnd"), dbInclude = $("dbInclude"), dbResult = $("dbResult");
+      function calcDaysBetween(){
+        var a = parseDate(dbStart.value), b = parseDate(dbEnd.value);
+        if(a === null || b === null){
+          dbResult.innerHTML = '<span class="hint">Pick a start date and an end date above to see the count.</span>';
+          return;
+        }
+        var diff = Math.round((b - a) / DAY);
+        var note = "";
+        if(diff < 0){ note = '<p class="hint">The end date is before the start date, so the count below runs backwards from end to start.</p>'; }
+        var total = Math.abs(diff) + (dbInclude.checked ? 1 : 0);
+        var weeks = Math.floor(total / 7), remDays = total % 7;
+        var months = (total / 30.436875);
+        var years = (total / 365.2425);
+        dbResult.innerHTML =
+          '<div class="big">' + num(total) + ' <span class="unit">' + (total === 1 ? "day" : "days") + "</span></div>" +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + num(weeks) + "w " + remDays + 'd</div><div class="k">Weeks + days</div></div>' +
+            '<div class="stat"><div class="v">≈ ' + months.toFixed(1) + '</div><div class="k">Months (approx)</div></div>' +
+            '<div class="stat"><div class="v">≈ ' + years.toFixed(2) + '</div><div class="k">Years (approx)</div></div>' +
+            '<div class="stat"><div class="v">' + num(total * 24) + '</div><div class="k">Hours total</div></div>' +
+          "</div>" +
+          '<p class="hint" style="margin-top:12px">From <b>' + fmtShort(a) + "</b> to <b>" + fmtShort(b) + "</b>" +
+          (dbInclude.checked ? ", counting both the first and the last day." : ", not counting the end date itself.") + "</p>" + note;
+      }
+      [dbStart, dbEnd].forEach(function(el){ el.addEventListener("change", calcDaysBetween); el.addEventListener("input", calcDaysBetween); });
+      dbInclude.addEventListener("change", calcDaysBetween);
+      $("dbSwap").addEventListener("click", function(){
+        var t = dbStart.value; dbStart.value = dbEnd.value; dbEnd.value = t; calcDaysBetween();
+      });
+      dbStart.value = toInputValue(todayUTC());
+      dbEnd.value = toInputValue(todayUTC() + 30 * DAY);
+      calcDaysBetween();
+
+      /* ---------- 2. Business Days Calculator ---------- */
+      var bdStart = $("bdStart"), bdEnd = $("bdEnd"), bdHol = $("bdHolidays"), bdResult = $("bdResult");
+      function calcBusiness(){
+        var a = parseDate(bdStart.value), b = parseDate(bdEnd.value);
+        if(a === null || b === null){
+          bdResult.innerHTML = '<span class="hint">Pick both dates to count the working days between them.</span>';
+          return;
+        }
+        if(b < a){ var t = a; a = b; b = t; }
+        var total = 0, weekend = 0, hols = 0, biz = 0, holNames = [];
+        for(var ms = a; ms <= b; ms += DAY){
+          total++;
+          var dow = new Date(ms).getUTCDay();
+          if(dow === 0 || dow === 6){ weekend++; continue; }
+          if(bdHol.checked && HOLIDAY_SET[ms]){
+            hols++;
+            holNames.push(HOLIDAY_NAMES[ms] + " (" + fmtShort(ms) + ")");
+            continue;
+          }
+          biz++;
+        }
+        var html =
+          '<div class="big">' + num(biz) + ' <span class="unit">business ' + (biz === 1 ? "day" : "days") + "</span></div>" +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + num(total) + '</div><div class="k">Calendar days</div></div>' +
+            '<div class="stat"><div class="v">' + num(weekend) + '</div><div class="k">Weekend days</div></div>' +
+            '<div class="stat"><div class="v">' + num(hols) + '</div><div class="k">Holidays skipped</div></div>' +
+          "</div>" +
+          '<p class="hint" style="margin-top:12px">Counting every day from <b>' + fmtShort(a) + "</b> to <b>" + fmtShort(b) + "</b>, both ends included.</p>";
+        if(bdHol.checked && hols > 0){
+          html += '<p class="hint">Holidays in range: ' + holNames.join(", ") + ".</p>";
+        }
+        if(bdHol.checked && (new Date(a).getUTCFullYear() < 2025 || new Date(b).getUTCFullYear() > 2027)){
+          html += '<p class="hint">Note: the built-in holiday list covers 2025–2027; dates outside that range skip weekends only.</p>';
+        }
+        bdResult.innerHTML = html;
+      }
+      [bdStart, bdEnd].forEach(function(el){ el.addEventListener("change", calcBusiness); el.addEventListener("input", calcBusiness); });
+      bdHol.addEventListener("change", calcBusiness);
+      bdStart.value = toInputValue(todayUTC());
+      bdEnd.value = toInputValue(todayUTC() + 14 * DAY);
+      calcBusiness();
+
+      /* ---------- 3. Time Duration Calculator ---------- */
+      var tdStart = $("tdStart"), tdEnd = $("tdEnd"), tdResult = $("tdResult");
+      function localInputValue(d){
+        return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+      function calcDuration(){
+        if(!tdStart.value || !tdEnd.value){
+          tdResult.innerHTML = '<span class="hint">Set a start and an end moment to measure the gap between them.</span>';
+          return;
+        }
+        var a = new Date(tdStart.value).getTime(), b = new Date(tdEnd.value).getTime();
+        if(isNaN(a) || isNaN(b)){ tdResult.innerHTML = '<span class="warn">One of those moments does not look valid — please check both fields.</span>'; return; }
+        var neg = b < a;
+        var diff = Math.abs(b - a);
+        var totalSec = Math.floor(diff / 1000);
+        var d = Math.floor(totalSec / 86400);
+        var h = Math.floor((totalSec % 86400) / 3600);
+        var mi = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+        var parts = [];
+        if(d) parts.push(num(d) + (d === 1 ? " day" : " days"));
+        if(h) parts.push(h + (h === 1 ? " hour" : " hours"));
+        if(mi) parts.push(mi + (mi === 1 ? " minute" : " minutes"));
+        if(!parts.length || s) parts.push(s + (s === 1 ? " second" : " seconds"));
+        tdResult.innerHTML =
+          '<div class="big" style="font-size:1.55rem">' + parts.join(", ") + "</div>" +
+          (neg ? '<p class="warn" style="margin:6px 0 0">The end is before the start — this is the length of the gap either way.</p>' : "") +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + (diff / DAY).toFixed(2) + '</div><div class="k">Total days</div></div>' +
+            '<div class="stat"><div class="v">' + (diff / 3600000).toFixed(2) + '</div><div class="k">Total hours</div></div>' +
+            '<div class="stat"><div class="v">' + num(Math.floor(diff / 60000)) + '</div><div class="k">Total minutes</div></div>' +
+            '<div class="stat"><div class="v">' + num(totalSec) + '</div><div class="k">Total seconds</div></div>' +
+          "</div>";
+      }
+      [tdStart, tdEnd].forEach(function(el){ el.addEventListener("change", calcDuration); el.addEventListener("input", calcDuration); });
+      (function(){
+        var now = new Date();
+        var later = new Date(now.getTime() + 26.5 * 3600000);
+        tdStart.value = localInputValue(now);
+        tdEnd.value = localInputValue(later);
+        calcDuration();
+      })();
+
+      /* ---------- 4. Days From Today ---------- */
+      var dfNum = $("dfNum"), dfDate = $("dfDate"), dfResult = $("dfResult"), dfMode = "add";
+      function setDfMode(mode){
+        dfMode = mode;
+        $("dfModeAdd").classList.toggle("active", mode === "add");
+        $("dfModePick").classList.toggle("active", mode === "pick");
+        $("dfAddPane").style.display = mode === "add" ? "" : "none";
+        $("dfPickPane").style.display = mode === "pick" ? "" : "none";
+        calcDaysFrom();
+      }
+      function calcDaysFrom(){
+        var t = todayUTC();
+        if(dfMode === "add"){
+          var raw = dfNum.value.trim();
+          var n = parseInt(raw, 10);
+          if(raw === "" || isNaN(n)){
+            dfResult.innerHTML = '<span class="hint">Type a number of days — positive looks ahead, negative looks back.</span>';
+            return;
+          }
+          if(Math.abs(n) > 365000){ dfResult.innerHTML = '<span class="warn">That is over 1,000 years of days — try a smaller number.</span>'; return; }
+          var target = t + n * DAY;
+          var when = n === 0 ? "That is today itself" : (n > 0 ? num(n) + (n === 1 ? " day" : " days") + " from today lands on" : num(-n) + (n === -1 ? " day" : " days") + " ago was");
+          dfResult.innerHTML =
+            '<div class="big" style="font-size:1.5rem">' + fmtLong(target) + "</div>" +
+            '<p class="hint" style="margin-top:6px">' + when + " <b>" + fmtShort(target) + "</b> · day " + dayOfYear(target) + " of " + new Date(target).getUTCFullYear() + ".</p>";
+        } else {
+          var ms = parseDate(dfDate.value);
+          if(ms === null){
+            dfResult.innerHTML = '<span class="hint">Pick a date to see how far it is from today.</span>';
+            return;
+          }
+          var diff = Math.round((ms - t) / DAY);
+          dfResult.innerHTML =
+            '<div class="big">' + num(Math.abs(diff)) + ' <span class="unit">' + (Math.abs(diff) === 1 ? "day" : "days") + "</span></div>" +
+            '<p class="hint" style="margin-top:6px"><b>' + fmtLong(ms) + "</b> — " + relDays(diff) + "</p>";
+        }
+      }
+      $("dfModeAdd").addEventListener("click", function(){ setDfMode("add"); });
+      $("dfModePick").addEventListener("click", function(){ setDfMode("pick"); });
+      dfNum.addEventListener("input", calcDaysFrom);
+      dfNum.addEventListener("change", calcDaysFrom);
+      dfDate.addEventListener("change", calcDaysFrom);
+      dfDate.addEventListener("input", calcDaysFrom);
+      document.querySelectorAll(".quick-chips button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          dfNum.value = btn.getAttribute("data-days");
+          if(dfMode !== "add") setDfMode("add"); else calcDaysFrom();
+        });
+      });
+      dfDate.value = toInputValue(todayUTC() + 45 * DAY);
+      calcDaysFrom();
+
+      /* ---------- 5. Countdown Maker ---------- */
+      var cdTimer = null;
+      function renderCountdown(){
+        var name = $("cdName").value.trim() || "Your event";
+        var v = $("cdWhen").value;
+        var card = $("cdCard");
+        if(!v){
+          card.innerHTML = "";
+          $("cdHint").textContent = "Pick a date and time first.";
+          return;
+        }
+        var target = new Date(v).getTime();
+        if(isNaN(target)){ $("cdHint").textContent = "That date does not look valid."; return; }
+        $("cdHint").textContent = "";
+        if(cdTimer) clearInterval(cdTimer);
+        function tick(){
+          var diff = target - Date.now();
+          if(diff <= 0){
+            clearInterval(cdTimer);
+            var doneWhen = new Date(target);
+            card.innerHTML =
+              '<div class="celebrate"><div class="ev">' + escapeHtml(name) + '</div>' +
+              '<div class="when">' + WD[doneWhen.getDay()] + ", " + MO[doneWhen.getMonth()] + " " + doneWhen.getDate() + ", " + doneWhen.getFullYear() + ' — the day is here!</div>' +
+              '<div class="cd-nums"><div class="cd-cell"><div class="n">0</div><div class="u">Days</div></div>' +
+              '<div class="cd-cell"><div class="n">00</div><div class="u">Hours</div></div>' +
+              '<div class="cd-cell"><div class="n">00</div><div class="u">Minutes</div></div>' +
+              '<div class="cd-cell"><div class="n">00</div><div class="u">Seconds</div></div></div>' +
+              '<p style="font-weight:800;margin:14px 0 0;position:relative;z-index:1">It is happening now — enjoy every minute of it.</p></div>';
+            return;
+          }
+          var totalSec = Math.floor(diff / 1000);
+          var d = Math.floor(totalSec / 86400);
+          var h = Math.floor((totalSec % 86400) / 3600);
+          var mi = Math.floor((totalSec % 3600) / 60);
+          var s = totalSec % 60;
+          var when = new Date(target);
+          card.innerHTML =
+            '<div class="celebrate"><div class="ev">' + escapeHtml(name) + '</div>' +
+            '<div class="when">' + WD[when.getDay()] + ", " + MO[when.getMonth()] + " " + when.getDate() + ", " + when.getFullYear() +
+            " · " + pad(when.getHours()) + ":" + pad(when.getMinutes()) + '</div>' +
+            '<div class="cd-nums">' +
+              '<div class="cd-cell"><div class="n">' + d + '</div><div class="u">Days</div></div>' +
+              '<div class="cd-cell"><div class="n">' + pad(h) + '</div><div class="u">Hours</div></div>' +
+              '<div class="cd-cell"><div class="n">' + pad(mi) + '</div><div class="u">Minutes</div></div>' +
+              '<div class="cd-cell"><div class="n">' + pad(s) + '</div><div class="u">Seconds</div></div>' +
+            "</div></div>";
+        }
+        tick();
+        cdTimer = setInterval(tick, 1000);
+      }
+      function escapeHtml(str){
+        return str.replace(/[&<>"']/g, function(c){
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      $("cdStart").addEventListener("click", renderCountdown);
+      (function(){
+        var def = new Date(Date.now() + 21 * DAY);
+        def.setHours(18, 0, 0, 0);
+        $("cdWhen").value = localInputValue(def);
+        renderCountdown();
+      })();
+
+      /* ---------- 6. Holiday Countdown Board ---------- */
+      (function buildHolidays(){
+        var t = todayUTC();
+        var y = new Date(t).getUTCFullYear();
+        var upcoming = [];
+        holidaysForYear(y).concat(holidaysForYear(y + 1)).forEach(function(h){
+          var diff = Math.round((h.ms - t) / DAY);
+          if(diff >= 0) upcoming.push({ name: h.name, ms: h.ms, diff: diff });
+        });
+        var seen = {};
+        upcoming = upcoming.filter(function(h){
+          if(seen[h.name]) return false;
+          seen[h.name] = true;
+          return true;
+        });
+        upcoming.sort(function(a, b){ return a.ms - b.ms; });
+        upcoming = upcoming.slice(0, 11);
+        $("holList").innerHTML = upcoming.map(function(h, i){
+          var d = new Date(h.ms);
+          var label = h.diff === 0 ? "Today!" : (h.diff === 1 ? "Tomorrow" : "days to go");
+          return '<div class="hol' + (i === 0 ? " soon" : "") + '">' +
+            '<div class="datebox"><div class="mo">' + MO3[d.getUTCMonth()] + '</div><div class="d">' + d.getUTCDate() + "</div></div>" +
+            '<div class="info"><div class="name">' + h.name + '</div><div class="sub">' + fmtLong(h.ms) + "</div></div>" +
+            '<div class="days"><div class="n">' + (h.diff === 0 ? "0" : num(h.diff)) + '</div><div class="u">' + label + "</div></div></div>";
+        }).join("");
+      })();
+
+      /* ---------- 7. Year Progress ---------- */
+      function renderYearProgress(){
+        var now = new Date();
+        var y = now.getFullYear();
+        var yearStart = new Date(y, 0, 1).getTime();
+        var yearEnd = new Date(y + 1, 0, 1).getTime();
+        var yearPct = ((now.getTime() - yearStart) / (yearEnd - yearStart)) * 100;
+        var diy = daysInYear(y);
+        var doy = dayOfYear(todayUTC());
+        var daysLeft = diy - doy;
+        var mStart = new Date(y, now.getMonth(), 1).getTime();
+        var mEnd = new Date(y, now.getMonth() + 1, 1).getTime();
+        var monthPct = ((now.getTime() - mStart) / (mEnd - mStart)) * 100;
+        var wk = isoWeek(todayUTC());
+        $("ypBody").innerHTML =
+          '<div class="bar-lbl"><span>' + y + ' so far</span><b>' + yearPct.toFixed(2) + '% passed</b></div>' +
+          '<div class="bar"><div style="width:' + yearPct.toFixed(2) + '%"></div></div>' +
+          '<div class="bar-lbl"><span>' + MO[now.getMonth()] + ' so far</span><b>' + monthPct.toFixed(1) + '% passed</b></div>' +
+          '<div class="bar"><div style="width:' + monthPct.toFixed(1) + '%"></div></div>' +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + num(doy) + '</div><div class="k">Day of year</div></div>' +
+            '<div class="stat"><div class="v">' + num(daysLeft) + '</div><div class="k">Days left in ' + y + '</div></div>' +
+            '<div class="stat"><div class="v">Week ' + wk + '</div><div class="k">Current ISO week</div></div>' +
+            '<div class="stat"><div class="v">' + diy + '</div><div class="k">Days in ' + y + (isLeap(y) ? " (leap year)" : "") + '</div></div>' +
+          "</div>" +
+          '<p class="hint" style="margin-top:12px">Today is <b>' + fmtLong(todayUTC()) + "</b> — " + num(doy) + " days in, " + num(daysLeft) + " still to come.</p>";
+      }
+      renderYearProgress();
+      setInterval(renderYearProgress, 60000);
+
+      /* ---------- 8. Day of the Week Finder ---------- */
+      var dwDate = $("dwDate"), dwResult = $("dwResult");
+      function calcWeekday(){
+        var ms = parseDate(dwDate.value);
+        if(ms === null){
+          dwResult.innerHTML = '<span class="hint">Choose any date — past or future — to explore it.</span>';
+          return;
+        }
+        var d = new Date(ms);
+        var quarter = Math.floor(d.getUTCMonth() / 3) + 1;
+        var diff = Math.round((ms - todayUTC()) / DAY);
+        dwResult.innerHTML =
+          '<div class="big">' + WD[d.getUTCDay()] + "</div>" +
+          '<p class="hint" style="margin-top:4px">' + fmtLong(ms) + " — " + relDays(diff) + "</p>" +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + dayOfYear(ms) + '</div><div class="k">Day of year</div></div>' +
+            '<div class="stat"><div class="v">Week ' + isoWeek(ms) + '</div><div class="k">ISO week</div></div>' +
+            '<div class="stat"><div class="v">Q' + quarter + '</div><div class="k">Quarter</div></div>' +
+            '<div class="stat"><div class="v">' + WD3[d.getUTCDay()] + '</div><div class="k">Weekday</div></div>' +
+          "</div>";
+      }
+      dwDate.addEventListener("change", calcWeekday);
+      dwDate.addEventListener("input", calcWeekday);
+      dwDate.value = toInputValue(todayUTC());
+      calcWeekday();
+
+      /* ---------- 9. Leap Year & Month Explorer ---------- */
+      var lpYear = $("lpYear"), lpMonth = $("lpMonth"), lpResult = $("lpResult");
+      function calcLeap(){
+        var y = parseInt(lpYear.value, 10);
+        if(isNaN(y) || y < 1 || y > 9999){
+          lpResult.innerHTML = '<span class="warn">Enter a year between 1 and 9999.</span>';
+          return;
+        }
+        var leap = isLeap(y);
+        var by4 = y % 4 === 0, by100 = y % 100 === 0, by400 = y % 400 === 0;
+        var next = [], yy = y;
+        while(next.length < 5){ yy++; if(isLeap(yy)) next.push(yy); }
+        var mIdx = +lpMonth.value;
+        var dim = daysInMonth(y, mIdx);
+        lpResult.innerHTML =
+          '<div class="big" style="font-size:1.6rem">' + y + (leap ? ' <span class="unit">is a leap year</span>' : ' <span class="unit">is not a leap year</span>') + "</div>" +
+          '<div class="rule-check">' +
+            '<div class="' + (by4 ? "yes" : "no") + '">' + (by4 ? "✓" : "✗") + " Divisible by 4" + (by4 ? "" : " — so the check stops here: not a leap year") + "</div>" +
+            (by4 ? '<div class="' + (!by100 ? "yes" : "no") + '">' + (!by100 ? "✓ Not divisible by 100 — leap year confirmed" : "✗ Divisible by 100 — century years need one more test") + "</div>" : "") +
+            (by4 && by100 ? '<div class="' + (by400 ? "yes" : "no") + '">' + (by400 ? "✓ Divisible by 400 — leap year after all" : "✗ Not divisible by 400 — not a leap year") + "</div>" : "") +
+          "</div>" +
+          '<div class="stat-grid">' +
+            '<div class="stat"><div class="v">' + daysInYear(y) + '</div><div class="k">Days in ' + y + '</div></div>' +
+            '<div class="stat"><div class="v">' + dim + '</div><div class="k">Days in ' + MO[mIdx] + " " + y + '</div></div>' +
+            '<div class="stat"><div class="v" style="font-size:.98rem">' + next.join(", ") + '</div><div class="k">Next 5 leap years</div></div>' +
+          "</div>" +
+          (mIdx === 1 ? '<p class="hint" style="margin-top:12px">February has ' + dim + " days in " + y + (leap ? " — including February 29." : ".") + "</p>" : "");
+      }
+      lpYear.addEventListener("input", calcLeap);
+      lpYear.addEventListener("change", calcLeap);
+      lpMonth.addEventListener("change", calcLeap);
+      calcLeap();
+
+      /* ---------- 10. 10,000 Days Milestones ---------- */
+      var msBirth = $("msBirth"), msResult = $("msResult");
+      function calcMilestones(){
+        var b = parseDate(msBirth.value);
+        if(b === null){
+          msResult.innerHTML = '<span class="hint">Enter a date of birth to see the day-count milestones.</span>';
+          return;
+        }
+        var t = todayUTC();
+        if(b > t){
+          msResult.innerHTML = '<span class="warn">That birth date is in the future — milestones need a date that has already happened.</span>';
+          return;
+        }
+        var ageDays = Math.round((t - b) / DAY);
+        var marks = [1000, 5000, 10000, 15000, 20000, 25000];
+        var nextFound = false;
+        var rows = marks.map(function(mk){
+          var when = b + mk * DAY;
+          var diff = Math.round((when - t) / DAY);
+          var status, pill, cls;
+          if(diff < 0){ status = "Reached " + fmtShort(when); pill = '<span class="pill done">Done</span>'; cls = "done"; }
+          else if(diff === 0){ status = "Today — happy " + num(mk) + "-day birthday!"; pill = '<span class="pill next">Today</span>'; cls = "next"; nextFound = true; }
+          else if(!nextFound){ status = "In " + num(diff) + " days · " + fmtShort(when); pill = '<span class="pill next">Next up</span>'; cls = "next"; nextFound = true; }
+          else { status = "On " + fmtShort(when) + " · in " + num(diff) + " days"; pill = '<span class="pill later">Coming</span>'; cls = ""; }
+          return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + num(mk) + " days old</td><td>" + fmtLong(when) + "</td><td>" + status + "</td><td>" + pill + "</td></tr>";
+        }).join("");
+        msResult.innerHTML =
+          '<div class="big">' + num(ageDays) + ' <span class="unit">days old today</span></div>' +
+          '<p class="hint" style="margin-top:4px">Born <b>' + fmtLong(b) + "</b> — that is roughly " + (ageDays / 365.2425).toFixed(1) + " years of days so far.</p>" +
+          '<table class="miles"><thead><tr><th>Milestone</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>' + rows + "</tbody></table>";
+      }
+      msBirth.addEventListener("change", calcMilestones);
+      msBirth.addEventListener("input", calcMilestones);
+      msBirth.value = toInputValue(todayUTC() - 10000 * DAY);
+      calcMilestones();
+    })();
+    </script>
+  </body>
+</html>
